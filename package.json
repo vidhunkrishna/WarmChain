@@ -1,0 +1,21 @@
+{
+  "name": "warmchain",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm install --prefix backend && npm ci --prefix frontend",
+    "seed": "node backend/data/init.js",
+    "api": "node backend/local.js",
+    "sam": "sam local start-api --docker-network warmchain-local --env-vars env.local.json --port 3000 --region us-east-1",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "node --test backend/tests/core.test.js",
+    "test:integration": "node backend/tests/integration.js",
+    "preview": "node backend/local.js --sqlite",
+    "test:ui": "node frontend/smoke.js",
+    "test:live": "node backend/tests/integration.js --live",
+    "test:dom": "node qa/actions.mjs"
+  }
+}

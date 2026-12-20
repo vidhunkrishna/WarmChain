@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WarmChain synthetic winter relief demo
+Resources:
+  ScenarioTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+  ReliefApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: demo
+  WarmFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: index.handler
+      Runtime: nodejs22.x
+      MemorySize: 512
+      Timeout: 25
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref ScenarioTable
+          DDB_ENDPOINT: ''
+          UI_ORIGIN: 'http://localhost:5173'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+              Resource: !GetAtt ScenarioTable.Arn
+      Events:
+        Proxy:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ReliefApi
+            Path: /api/{proxy+}
+            Method: ANY
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${ReliefApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/demo'
+  Table:
+    Value: !Ref ScenarioTable

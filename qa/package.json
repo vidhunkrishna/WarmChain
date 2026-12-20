@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "warmchain-dom-check",
+  "devDependencies": {
+    "jsdom": "16.7.0"
+  }
+}

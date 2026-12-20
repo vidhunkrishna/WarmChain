@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.aws-sam/
+.aws/
+.env*
+samconfig.toml
+work/
+outputs/
+*.log
+*.db
+*.zip
+.venv/

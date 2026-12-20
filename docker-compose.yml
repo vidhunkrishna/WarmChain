@@ -1,0 +1,16 @@
+name: warmchain
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    user: "0:0"
+    working_dir: /home/dynamodblocal
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - data:/home/dynamodblocal/data
+networks:
+  default:
+    name: warmchain-local
+volumes:
+  data: {}
